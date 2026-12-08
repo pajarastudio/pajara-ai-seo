@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://pajara-ai-seo.pajarastd.workers.dev/sitemap.xml
