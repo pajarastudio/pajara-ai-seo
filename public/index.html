@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>PAJARA AI – Asisten AI dari Pajara Studio</title>
+
+  <meta name="description" content="Kenali PAJARA AI, asisten AI dari Pajara Studio untuk membantu menjawab pertanyaan seputar layanan desain, informasi bisnis, dan Customer Care.">
+  <meta name="keywords" content="PAJARA AI, Pajara Studio, asisten AI Indonesia, AI Customer Care, chatbot AI Indonesia, asisten digital, layanan pelanggan AI">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Pajara Studio">
+  <meta name="theme-color" content="#214d32">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PAJARA AI – Asisten AI dari Pajara Studio">
+  <meta property="og:description" content="Asisten digital Pajara Studio untuk membantu memberikan informasi dan layanan Customer Care.">
+  <meta property="og:site_name" content="PAJARA AI">
+  <meta property="og:locale" content="id_ID">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="PAJARA AI – Asisten AI dari Pajara Studio">
+  <meta name="twitter:description" content="Temukan asisten digital dari Pajara Studio.">
+
+  <link rel="icon" href="https://raw.githubusercontent.com/pajarastudio/pajara-links/main/icon-192.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Pajara Studio",
+    "email": "pajarastd@gmail.com",
+    "sameAs": [
+      "https://www.instagram.com/pajarastudio.id/",
+      "https://www.tiktok.com/@pajarastudio.id"
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PAJARA AI",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Asisten AI dari Pajara Studio untuk membantu menjawab pertanyaan dan memberikan informasi seputar layanan desain serta Customer Care.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Pajara Studio"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --green: #214d32;
+      --green-light: #2f6b45;
+      --cream: #f7f4ee;
+      --brown: #8a6a4a;
+      --dark: #101510;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    header {
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(33,77,50,.12);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      color: var(--green);
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -.7px;
+    }
+
+    .brand span {
+      color: var(--brown);
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .hero {
+      padding: 100px 0 90px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(47,107,69,.13), transparent 55%),
+        var(--cream);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 15px;
+      border: 1px solid rgba(47,107,69,.25);
+      border-radius: 50px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      max-width: 850px;
+      margin: 0 auto 22px;
+      color: var(--green);
+      font-size: clamp(38px, 7vw, 66px);
+      line-height: 1.12;
+      letter-spacing: -2px;
+    }
+
+    .hero p {
+      max-width: 690px;
+      margin: 0 auto;
+      color: #59645b;
+      font-size: 17px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+    }
+
+    .primary {
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .secondary {
+      border: 1px solid rgba(33,77,50,.25);
+      color: var(--green);
+    }
+
+    section {
+      padding: 70px 0;
+    }
+
+    .section-title {
+      max-width: 720px;
+      margin: 0 auto 38px;
+      text-align: center;
+    }
+
+    .section-title h2 {
+      color: var(--green);
+      font-size: clamp(27px, 4vw, 38px);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: #667067;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 27px;
+      background: var(--white);
+      border: 1px solid rgba(33,77,50,.09);
+      border-radius: 18px;
+    }
+
+    .card h3 {
+      color: var(--green);
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .card p {
+      color: #667067;
+      font-size: 15px;
+    }
+
+    .about {
+      background: #fff;
+    }
+
+    .about-content {
+      max-width: 780px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .about-content h2 {
+      color: var(--green);
+      font-size: 32px;
+      margin-bottom: 18px;
+    }
+
+    .about-content p {
+      color: #59645b;
+      margin-bottom: 13px;
+    }
+
+    .faq-list {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    details {
+      background: #fff;
+      border: 1px solid rgba(33,77,50,.1);
+      border-radius: 13px;
+      padding: 19px 22px;
+      margin-bottom: 12px;
+    }
+
+    summary {
+      color: var(--green);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    details p {
+      color: #667067;
+      padding-top: 12px;
+    }
+
+    .cta {
+      background: var(--green);
+      color: #fff;
+      text-align: center;
+      padding: 65px 20px;
+    }
+
+    .cta h2 {
+      font-size: clamp(27px, 5vw, 40px);
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      color: rgba(255,255,255,.8);
+    }
+
+    .cta .button {
+      margin-top: 25px;
+      background: var(--cream);
+      color: var(--green);
+    }
+
+    footer {
+      padding: 27px 0;
+      text-align: center;
+      color: #718074;
+      font-size: 13px;
+    }
+
+    @media (max-width: 700px) {
+      .hero {
+        padding: 75px 0 65px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 55px 0;
+      }
+
+      .nav-link {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">PAJARA<span> AI</span></a>
+      <a class="nav-link" href="#tentang">Tentang PAJARA AI</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Asisten Digital dari Pajara Studio</div>
+
+        <h1>Kenalkan PAJARA AI, Asisten Digital Pajara Studio</h1>
+
+        <p>
+          PAJARA AI adalah asisten kecerdasan buatan yang dikembangkan
+          oleh Pajara Studio untuk membantu menjawab pertanyaan,
+          memberikan informasi, dan mendukung layanan Customer Care
+          secara praktis.
+        </p>
+
+        <div class="actions">
+          <a class="button primary"
+             href="https://pajara-ai.ai.studio"
+             target="_blank" rel="noopener">
+            Mulai Chat dengan PAJARA AI
+          </a>
+
+          <a class="button secondary" href="#fitur">
+            Kenali Fitur
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="fitur">
+      <div class="container">
+        <div class="section-title">
+          <h2>Asisten AI untuk Informasi yang Lebih Praktis</h2>
+          <p>
+            Temukan cara PAJARA AI membantu pengunjung mendapatkan
+            informasi seputar Pajara Studio.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <h3>Informasi Layanan</h3>
+            <p>
+              Membantu memberikan informasi mengenai layanan desain,
+              jenis pekerjaan, dan pilihan layanan Pajara Studio.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Customer Care AI</h3>
+            <p>
+              Membantu menjawab pertanyaan umum pelanggan dengan
+              pengalaman percakapan digital yang praktis.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Asisten Digital</h3>
+            <p>
+              Menjadi sarana untuk memperoleh informasi seputar
+              Pajara Studio melalui percakapan.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="tentang">
+      <div class="container about-content">
+        <h2>Apa Itu PAJARA AI?</h2>
+        <p>
+          PAJARA AI merupakan asisten AI dari Pajara Studio,
+          sebuah studio kreatif yang menghadirkan layanan desain
+          visual dengan pendekatan minimalis dan modern.
+        </p>
+        <p>
+          Dikembangkan untuk membantu pengalaman layanan pelanggan,
+          PAJARA AI menyediakan sarana percakapan digital agar
+          pengunjung dapat memperoleh informasi dengan lebih mudah.
+        </p>
+        <p>
+          PAJARA AI merupakan bagian dari ekosistem digital
+          Pajara Studio.
+        </p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-title">
+          <h2>Pertanyaan Umum tentang PAJARA AI</h2>
+          <p>Informasi singkat untuk mengenal PAJARA AI lebih dekat.</p>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>Apa itu PAJARA AI?</summary>
+            <p>
+              PAJARA AI adalah asisten kecerdasan buatan dari
+              Pajara Studio yang membantu memberikan informasi
+              melalui percakapan digital.
+            </p>
+          </details>
+
+          <details>
+            <summary>Siapa yang mengembangkan PAJARA AI?</summary>
+            <p>
+              PAJARA AI dikembangkan sebagai bagian dari ekosistem
+              digital Pajara Studio.
+            </p>
+          </details>
+
+          <details>
+            <summary>Apa yang bisa ditanyakan kepada PAJARA AI?</summary>
+            <p>
+              Pengunjung dapat menanyakan informasi seputar Pajara
+              Studio, layanan desain, dan informasi Customer Care.
+            </p>
+          </details>
+
+          <details>
+            <summary>Bagaimana cara menggunakan PAJARA AI?</summary>
+            <p>
+              Tekan tombol Mulai Chat dengan PAJARA AI pada halaman
+              ini untuk membuka aplikasi chatbot resminya.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <h2>Mulai Percakapan dengan PAJARA AI</h2>
+        <p>
+          Temukan informasi Pajara Studio melalui asisten digital kami.
+        </p>
+        <a class="button"
+           href="https://pajara-ai.ai.studio"
+           target="_blank" rel="noopener">
+          Buka PAJARA AI
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Pajara Studio. PAJARA AI.
+      <br>
+      Desain yang punya arah · Berakar di Tanah Pasundan
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+</body>
+</html>
