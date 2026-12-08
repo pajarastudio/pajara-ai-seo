@@ -4,17 +4,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f4ee">
+<meta name="theme-color" content="#f7f4ee" id="themeColor">
 
-<title>PAJARA AI — Asisten Digital dari Pajara Studio</title>
-<meta name="description" content="Kenali PAJARA AI, asisten kecerdasan buatan dari Pajara Studio. Temukan informasi layanan, bantuan digital, dan Customer Care dalam satu percakapan.">
+<title>PAJARA AI — Asisten Digital Pajara Studio</title>
+<meta name="description" content="Kenali PAJARA AI, asisten kecerdasan buatan dari Pajara Studio. Temukan informasi layanan, bantuan digital, dan Customer Care.">
 <meta name="keywords" content="PAJARA AI, Pajara Studio, asisten AI Indonesia, AI Customer Care, chatbot AI Indonesia">
 <meta name="author" content="Pajara Studio">
 <meta name="robots" content="index, follow">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="PAJARA AI — Asisten Digital Pajara Studio">
-<meta property="og:description" content="Kenali asisten digital Pajara Studio. Lebih praktis, modern, dan mudah diakses.">
+<meta property="og:description" content="Kenali asisten digital Pajara Studio.">
 <meta property="og:site_name" content="PAJARA AI">
 <meta property="og:locale" content="id_ID">
 
@@ -32,41 +32,75 @@
   "applicationCategory":"BusinessApplication",
   "operatingSystem":"Web",
   "description":"Asisten AI dari Pajara Studio untuk membantu memberikan informasi dan layanan digital.",
-  "publisher":{
-    "@type":"Organization",
-    "name":"Pajara Studio"
-  }
+  "publisher":{"@type":"Organization","name":"Pajara Studio"}
 }
 </script>
 
 <style>
-:root{
+:root {
+  color-scheme: light;
   --green:#214d32;
   --green2:#2f6b45;
   --cream:#f7f4ee;
   --brown:#8a6a4a;
   --dark:#101510;
-  --white:#fff;
+  --white:#ffffff;
   --muted:#727c72;
-  --glass:rgba(255,255,255,.52);
-  --border:rgba(255,255,255,.75);
-  --shadow:0 20px 70px rgba(33,77,50,.10);
+  --surface:rgba(255,255,255,.57);
+  --surface-strong:rgba(255,255,255,.78);
+  --glass-border:rgba(255,255,255,.85);
+  --line:rgba(33,77,50,.10);
+  --shadow:0 20px 65px rgba(33,77,50,.09);
+  --nav-bg:rgba(255,255,255,.65);
+  --orb-light:#e2eee4;
+  --orb-mid:#a4c5ac;
+}
+
+html[data-theme="dark"] {
+  color-scheme:dark;
+  --green:#d7e8d9;
+  --green2:#80b78d;
+  --cream:#101510;
+  --brown:#c9a782;
+  --dark:#f1f4ef;
+  --white:#1a211b;
+  --muted:#a1afa2;
+  --surface:rgba(34,45,36,.65);
+  --surface-strong:rgba(34,45,36,.88);
+  --glass-border:rgba(255,255,255,.12);
+  --line:rgba(255,255,255,.09);
+  --shadow:0 20px 65px rgba(0,0,0,.22);
+  --nav-bg:rgba(19,27,21,.75);
+  --orb-light:#d6e8d8;
+  --orb-mid:#6e9f78;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
 
-html{scroll-behavior:smooth;scroll-padding-top:100px}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:105px;
+}
 
 body{
   font-family:"DM Sans",sans-serif;
   background:var(--cream);
   color:var(--dark);
-  overflow-x:hidden;
   line-height:1.65;
+  overflow-x:hidden;
+  transition:background .35s,color .35s;
 }
 
 a{color:inherit;text-decoration:none}
 button{font:inherit}
+button:focus-visible,a:focus-visible,summary:focus-visible{
+  outline:3px solid var(--green2);
+  outline-offset:4px;
+}
+
+.container{width:min(1120px,90%);margin:auto}
+
+/* AMBIENT BACKGROUND */
 
 .ambient{
   position:fixed;
@@ -75,86 +109,176 @@ button{font:inherit}
   height:480px;
   border-radius:50%;
   filter:blur(100px);
-  opacity:.22;
+  opacity:.2;
   pointer-events:none;
   animation:ambientMove 14s ease-in-out infinite alternate;
 }
 
-.ambient.one{background:#8ab99a;top:-180px;left:-180px}
-.ambient.two{background:#c5a98b;right:-180px;top:45%;animation-delay:-7s}
+.ambient.one{
+  background:#8ab99a;
+  top:-180px;
+  left:-180px;
+}
+
+.ambient.two{
+  background:#c5a98b;
+  right:-180px;
+  top:45%;
+  animation-delay:-7s;
+}
 
 @keyframes ambientMove{
   from{transform:translate(0,0) scale(1)}
   to{transform:translate(80px,60px) scale(1.2)}
 }
 
-.container{width:min(1120px,90%);margin:auto}
+/* NAVBAR */
 
 header{
   position:fixed;
-  z-index:50;
-  top:16px;
+  z-index:100;
+  top:0;
   left:0;
   width:100%;
-  pointer-events:none;
+  padding:14px 0;
+  transition:padding .3s;
 }
 
+header.scrolled{padding:8px 0}
+
 .nav{
-  pointer-events:auto;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:11px 15px 11px 22px;
-  border:1px solid var(--border);
-  border-radius:22px;
-  background:rgba(255,255,255,.60);
-  backdrop-filter:blur(24px) saturate(170%);
-  -webkit-backdrop-filter:blur(24px) saturate(170%);
-  box-shadow:0 8px 35px rgba(33,77,50,.07);
+  gap:15px;
+  padding:11px 15px 11px 19px;
+  border:1px solid var(--glass-border);
+  border-radius:21px;
+  background:var(--nav-bg);
+  backdrop-filter:blur(26px) saturate(170%);
+  -webkit-backdrop-filter:blur(26px) saturate(170%);
+  box-shadow:0 8px 35px rgba(0,0,0,.07);
+  transition:background .35s,box-shadow .35s,border-radius .3s;
+}
+
+header.scrolled .nav{
+  box-shadow:0 12px 38px rgba(0,0,0,.12);
 }
 
 .brand{
-  font-weight:800;
-  font-size:19px;
-  letter-spacing:-1px;
-  color:var(--green);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-shrink:0;
 }
 
-.brand span{color:var(--brown)}
+.brand img{
+  width:37px;
+  height:37px;
+  object-fit:cover;
+  border-radius:11px;
+}
 
-.nav-links{display:flex;align-items:center;gap:27px}
+.brand-name{
+  color:var(--green);
+  font-weight:800;
+  font-size:18px;
+  letter-spacing:-.8px;
+}
+
+.brand-name span{color:var(--brown)}
+
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:19px;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:23px;
+}
 
 .nav-links a{
-  font-size:13px;
-  font-weight:600;
-  color:#58635a;
-  transition:.25s;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:700;
+  transition:color .25s;
 }
 
 .nav-links a:hover{color:var(--green)}
 
 .nav-cta{
-  background:var(--green);
-  color:white!important;
-  border-radius:13px;
-  padding:10px 17px;
+  color:#fff!important;
+  background:linear-gradient(135deg,#214d32,#2f6b45);
+  padding:10px 16px;
+  border-radius:12px;
+}
+
+html[data-theme="dark"] .nav-cta{
+  color:#101510!important;
+  background:linear-gradient(135deg,#d7e8d9,#80b78d);
+}
+
+/* SETTINGS */
+
+.settings{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.setting-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-width:38px;
+  height:37px;
+  padding:0 10px;
+  border:1px solid var(--glass-border);
+  border-radius:12px;
+  background:var(--surface);
+  color:var(--green);
+  cursor:pointer;
+  font-size:11px;
+  font-weight:800;
+  transition:transform .25s,background .25s;
+}
+
+.setting-btn:hover{
+  transform:translateY(-2px);
+  background:var(--surface-strong);
+}
+
+.setting-btn svg{
+  width:16px;
+  height:16px;
 }
 
 .menu-btn{
   display:none;
-  border:0;
-  background:none;
+  width:39px;
+  height:39px;
+  border:1px solid var(--glass-border);
+  border-radius:12px;
+  background:var(--surface);
   color:var(--green);
-  font-size:24px;
   cursor:pointer;
+  font-size:22px;
+  transition:background .25s,transform .25s;
 }
+
+.menu-btn:active{transform:scale(.92)}
+
+/* HERO */
 
 .hero{
   min-height:780px;
-  padding:170px 0 100px;
+  padding:165px 0 90px;
   display:flex;
   align-items:center;
-  position:relative;
 }
 
 .hero-grid{
@@ -169,9 +293,9 @@ header{
   align-items:center;
   gap:9px;
   padding:8px 14px;
-  border:1px solid rgba(47,107,69,.17);
+  border:1px solid var(--line);
   border-radius:50px;
-  background:rgba(255,255,255,.48);
+  background:var(--surface);
   color:var(--green);
   font-size:12px;
   font-weight:700;
@@ -179,7 +303,8 @@ header{
 }
 
 .status-dot{
-  width:7px;height:7px;
+  width:7px;
+  height:7px;
   border-radius:50%;
   background:#5baf76;
   box-shadow:0 0 12px #5baf76;
@@ -201,7 +326,7 @@ h1 em{
 
 .hero-copy{
   max-width:520px;
-  color:#687368;
+  color:var(--muted);
   font-size:16px;
   line-height:1.85;
 }
@@ -229,25 +354,34 @@ h1 em{
 .btn:hover{transform:translateY(-4px)}
 
 .btn-primary{
-  color:white;
-  background:linear-gradient(135deg,var(--green),var(--green2));
-  box-shadow:0 12px 25px rgba(33,77,50,.20);
+  color:#fff;
+  background:linear-gradient(135deg,#214d32,#2f6b45);
+  box-shadow:0 12px 25px rgba(33,77,50,.2);
 }
 
-.btn-primary:hover{box-shadow:0 17px 32px rgba(33,77,50,.27)}
+html[data-theme="dark"] .btn-primary{
+  color:#101510;
+  background:linear-gradient(135deg,#d7e8d9,#80b78d);
+}
+
+.btn-primary:hover{
+  box-shadow:0 17px 32px rgba(33,77,50,.27);
+}
 
 .btn-glass{
-  background:rgba(255,255,255,.56);
-  border:1px solid rgba(255,255,255,.9);
+  background:var(--surface);
+  border:1px solid var(--glass-border);
   color:var(--green);
   backdrop-filter:blur(15px);
 }
 
 .hero-note{
   margin-top:24px;
-  color:#899187;
+  color:var(--muted);
   font-size:11px;
 }
+
+/* FULL LOGO PLANET */
 
 .visual{
   position:relative;
@@ -263,39 +397,58 @@ h1 em{
   position:relative;
   display:grid;
   place-items:center;
-  background:
-    radial-gradient(circle at 32% 25%,#fff 0%,#e2eee4 19%,#a4c5ac 43%,#477b58 70%,#214d32 100%);
+  overflow:hidden;
+  isolation:isolate;
+  background:radial-gradient(
+    circle at 32% 25%,
+    #fff 0%,
+    var(--orb-light) 19%,
+    var(--orb-mid) 52%,
+    #477b58 80%,
+    #214d32 100%
+  );
   box-shadow:
     inset -20px -25px 50px rgba(16,35,20,.23),
-    inset 12px 12px 40px rgba(255,255,255,.75),
+    inset 12px 12px 40px rgba(255,255,255,.45),
     0 35px 90px rgba(33,77,50,.25),
     0 0 80px rgba(81,148,98,.22);
   animation:orbFloat 7s ease-in-out infinite;
+}
+
+.orb-logo{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:center;
+  border-radius:50%;
+  z-index:1;
+  filter:none;
+  animation:none;
+  transform:scale(1.04);
 }
 
 .orb:before{
   content:"";
   position:absolute;
   inset:-17px;
-  border:1px solid rgba(47,107,69,.15);
+  border:1px solid rgba(47,107,69,.2);
   border-radius:50%;
   animation:orbit 18s linear infinite;
+  pointer-events:none;
+  z-index:3;
 }
 
 .orb:after{
   content:"";
   position:absolute;
-  inset:20px;
+  inset:0;
   border-radius:50%;
-  border:1px solid rgba(255,255,255,.45);
-}
-
-.orb-core{
-  font-size:66px;
-  font-weight:800;
-  color:rgba(255,255,255,.95);
-  letter-spacing:-5px;
-  text-shadow:0 5px 25px rgba(33,77,50,.35);
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:inset 0 0 25px rgba(255,255,255,.18);
+  pointer-events:none;
   z-index:2;
 }
 
@@ -306,29 +459,60 @@ h1 em{
 
 @keyframes orbit{to{transform:rotate(360deg)}}
 
+.hero-orbit{
+  position:absolute;
+  width:390px;
+  height:390px;
+  border:1px dashed rgba(47,107,69,.18);
+  border-radius:50%;
+  animation:orbit 35s linear infinite;
+}
+
+.hero-orbit:before{
+  content:"";
+  position:absolute;
+  top:30px;
+  left:48px;
+  width:12px;
+  height:12px;
+  background:#8a6a4a;
+  border-radius:50%;
+  box-shadow:0 0 20px rgba(138,106,74,.6);
+}
+
 .float-card{
   position:absolute;
   display:flex;
   align-items:center;
   gap:12px;
   padding:14px 17px;
-  border:1px solid rgba(255,255,255,.9);
+  border:1px solid var(--glass-border);
   border-radius:17px;
-  background:rgba(255,255,255,.65);
+  background:var(--surface-strong);
   backdrop-filter:blur(22px);
   -webkit-backdrop-filter:blur(22px);
   box-shadow:var(--shadow);
   animation:cardFloat 6s ease-in-out infinite;
 }
 
-.float-card strong{display:block;font-size:12px;color:var(--green)}
-.float-card small{font-size:10px;color:#849084}
+.float-card strong{
+  display:block;
+  font-size:12px;
+  color:var(--green);
+}
+
+.float-card small{
+  font-size:10px;
+  color:var(--muted);
+}
 
 .float-icon{
-  width:36px;height:36px;
-  display:grid;place-items:center;
+  width:36px;
+  height:36px;
+  display:grid;
+  place-items:center;
   border-radius:12px;
-  background:rgba(47,107,69,.10);
+  background:rgba(47,107,69,.12);
   color:var(--green);
   font-weight:800;
 }
@@ -341,23 +525,7 @@ h1 em{
   50%{transform:translateY(-12px)}
 }
 
-.hero-orbit{
-  position:absolute;
-  width:390px;height:390px;
-  border:1px dashed rgba(47,107,69,.18);
-  border-radius:50%;
-  animation:orbit 35s linear infinite;
-}
-
-.hero-orbit:before{
-  content:"";
-  position:absolute;
-  top:30px;left:48px;
-  width:12px;height:12px;
-  background:#8a6a4a;
-  border-radius:50%;
-  box-shadow:0 0 20px rgba(138,106,74,.6);
-}
+/* CONTENT SECTIONS */
 
 section{padding:95px 0}
 
@@ -389,9 +557,9 @@ h2{
 }
 
 .features{
-  background:rgba(255,255,255,.34);
-  border-top:1px solid rgba(255,255,255,.7);
-  border-bottom:1px solid rgba(255,255,255,.7);
+  background:var(--surface);
+  border-top:1px solid var(--glass-border);
+  border-bottom:1px solid var(--glass-border);
 }
 
 .feature-grid{
@@ -402,32 +570,45 @@ h2{
 
 .feature{
   padding:29px;
-  border:1px solid rgba(255,255,255,.9);
+  border:1px solid var(--glass-border);
   border-radius:24px;
-  background:rgba(255,255,255,.53);
+  background:var(--surface-strong);
   backdrop-filter:blur(18px);
-  box-shadow:0 15px 45px rgba(33,77,50,.055);
+  box-shadow:var(--shadow);
   transition:transform .4s,border-color .4s,box-shadow .4s;
 }
 
 .feature:hover{
   transform:translateY(-9px);
-  border-color:rgba(47,107,69,.25);
+  border-color:var(--green2);
   box-shadow:0 24px 55px rgba(33,77,50,.12);
 }
 
 .feature-icon{
-  width:48px;height:48px;
-  display:grid;place-items:center;
-  background:rgba(47,107,69,.10);
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+  background:rgba(47,107,69,.12);
   color:var(--green);
   border-radius:16px;
   font-size:20px;
   margin-bottom:23px;
 }
 
-.feature h3{font-size:17px;color:var(--green);margin-bottom:9px}
-.feature p{font-size:13px;color:#758075;line-height:1.8}
+.feature h3{
+  font-size:17px;
+  color:var(--green);
+  margin-bottom:9px;
+}
+
+.feature p{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+/* ABOUT — POSTER 16:9 */
 
 .about{
   display:grid;
@@ -437,37 +618,51 @@ h2{
 }
 
 .about-visual{
-  min-height:340px;
+  width:100%;
+  aspect-ratio:16 / 9;
+  min-height:0;
   position:relative;
   display:grid;
   place-items:center;
   border-radius:30px;
-  background:linear-gradient(145deg,rgba(47,107,69,.13),rgba(255,255,255,.65));
-  border:1px solid white;
   overflow:hidden;
+  isolation:isolate;
+  background:#101510;
+  border:1px solid var(--glass-border);
+  box-shadow:var(--shadow);
 }
 
-.about-visual:before{
+.about-visual:after{
   content:"";
   position:absolute;
-  width:220px;height:220px;
-  background:rgba(89,151,105,.25);
-  border-radius:50%;
-  filter:blur(65px);
+  inset:0;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:inherit;
+  pointer-events:none;
+  z-index:2;
 }
 
-.about-mark{
-  position:relative;
-  color:var(--green);
-  font-size:76px;
-  font-weight:800;
-  letter-spacing:-8px;
-  text-shadow:0 15px 35px rgba(33,77,50,.15);
+.about-visual img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:contain;
+  object-position:center;
+  border-radius:inherit;
+  filter:none;
+  transform:scale(1);
+  transition:transform .7s ease;
+}
+
+.about-visual:hover img{
+  transform:scale(1.025);
 }
 
 .about-copy p{
   margin:15px 0;
-  color:#687368;
+  color:var(--muted);
   font-size:14px;
 }
 
@@ -480,8 +675,9 @@ h2{
 .step{
   padding:25px;
   border-radius:21px;
-  background:white;
-  border:1px solid rgba(33,77,50,.07);
+  background:var(--surface-strong);
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(15px);
 }
 
 .step-number{
@@ -490,22 +686,32 @@ h2{
   font-size:35px;
 }
 
-.step h3{color:var(--green);font-size:16px;margin:9px 0}
-.step p{color:var(--muted);font-size:13px}
+.step h3{
+  color:var(--green);
+  font-size:16px;
+  margin:9px 0;
+}
+
+.step p{
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* FAQ */
 
 .faq-wrap{max-width:780px;margin:auto}
 
 details{
-  border:1px solid rgba(255,255,255,.9);
+  border:1px solid var(--glass-border);
   border-radius:17px;
-  background:rgba(255,255,255,.6);
+  background:var(--surface-strong);
   backdrop-filter:blur(14px);
   margin:12px 0;
   padding:19px 22px;
   transition:background .3s;
 }
 
-details[open]{background:rgba(255,255,255,.88)}
+details[open]{background:var(--surface)}
 
 summary{
   color:var(--green);
@@ -522,7 +728,13 @@ summary::-webkit-details-marker{display:none}
 summary:after{content:"+";font-size:21px;font-weight:400}
 details[open] summary:after{content:"−"}
 
-details p{padding-top:14px;color:var(--muted);font-size:13px}
+details p{
+  padding-top:14px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* CTA */
 
 .cta-section{padding:30px 0 95px}
 
@@ -542,25 +754,60 @@ details p{padding-top:14px;color:var(--muted);font-size:13px}
   position:absolute;
   border-radius:50%;
   border:1px solid rgba(255,255,255,.12);
-  width:350px;height:350px;
+  width:350px;
+  height:350px;
 }
 
 .cta-box:before{top:-250px;left:-100px}
 .cta-box:after{bottom:-280px;right:-70px}
 
-.cta-box h2{color:white;position:relative}
-.cta-box p{color:rgba(255,255,255,.75);font-size:14px;position:relative}
-.cta-box .btn{margin-top:25px;background:var(--cream);color:var(--green);position:relative}
+.cta-box h2{
+  color:white;
+  position:relative;
+}
+
+.cta-box p{
+  color:rgba(255,255,255,.75);
+  font-size:14px;
+  position:relative;
+}
+
+.cta-box .btn{
+  margin-top:25px;
+  background:var(--cream);
+  color:var(--green);
+  position:relative;
+}
+
+/* FOOTER */
 
 footer{
   padding:27px 0 35px;
   text-align:center;
-  color:#879187;
+  color:var(--muted);
   font-size:12px;
 }
 
-.footer-brand{font-size:17px;font-weight:800;color:var(--green);margin-bottom:5px}
-.footer-brand span{color:var(--brown)}
+.footer-brand{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  font-size:17px;
+  font-weight:800;
+  color:var(--green);
+  margin-bottom:5px;
+}
+
+.footer-brand img{
+  width:27px;
+  height:27px;
+  object-fit:cover;
+  border-radius:8px;
+  overflow:hidden;
+}
+
+/* SCROLL REVEAL */
 
 .reveal{
   opacity:0;
@@ -575,50 +822,138 @@ footer{
   filter:blur(0);
 }
 
-@media(max-width:850px){
-  .hero-grid{grid-template-columns:1fr;gap:25px}
-  .hero{text-align:center;padding-top:150px}
-  .hero-copy{margin:auto}
-  .hero-actions{justify-content:center}
-  .visual{min-height:400px}
-  .about{grid-template-columns:1fr;gap:30px}
-  .about-visual{min-height:280px}
+/* MOBILE */
+
+@media(max-width:900px){
+  .nav-links{gap:13px}
+  .nav-right{gap:10px}
+  .hero-grid{gap:25px}
 }
 
-@media(max-width:650px){
-  header{top:10px}
-  .nav{padding:10px 14px}
-  .menu-btn{display:block}
+@media(max-width:760px){
+  header{padding:10px 0}
+  header.scrolled{padding:6px 0}
+
+  .nav{
+    padding:10px 12px;
+    border-radius:19px;
+    flex-wrap:wrap;
+  }
+
+  .brand img{width:34px;height:34px}
+  .brand-name{font-size:16px}
+
+  .nav-right{gap:7px}
+  .settings{gap:5px}
+
+  .setting-btn{
+    height:35px;
+    min-width:35px;
+    padding:0 8px;
+  }
+
+  .setting-label{display:none}
+
+  .menu-btn{
+    display:grid;
+    place-items:center;
+  }
+
   .nav-links{
     display:none;
     position:absolute;
-    top:63px;
+    top:calc(100% + 9px);
     left:5%;
     width:90%;
-    padding:17px;
-    border:1px solid white;
-    border-radius:19px;
-    background:rgba(255,255,255,.88);
-    backdrop-filter:blur(24px);
-    box-shadow:var(--shadow);
+    padding:16px;
+    border:1px solid var(--glass-border);
+    border-radius:20px;
+    background:var(--nav-bg);
+    backdrop-filter:blur(28px) saturate(180%);
+    -webkit-backdrop-filter:blur(28px) saturate(180%);
+    box-shadow:0 18px 45px rgba(0,0,0,.14);
     flex-direction:column;
     align-items:stretch;
-    gap:15px;
+    gap:8px;
+    transform:translateY(-8px);
+    opacity:0;
+    transition:opacity .25s,transform .25s;
   }
-  .nav-links.open{display:flex}
-  .nav-links a{padding:8px}
+
+  .nav-links.open{
+    display:flex;
+    animation:menuOpen .25s ease forwards;
+  }
+
+  @keyframes menuOpen{
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  .nav-links a{
+    padding:10px;
+    border-radius:11px;
+  }
+
+  .nav-links a:hover{
+    background:var(--surface);
+  }
+
+  .hero{
+    min-height:auto;
+    padding:145px 0 60px;
+  }
+
+  .hero-grid{
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+
+  .hero-content{text-align:center}
+  .hero-copy{margin:auto}
+  .hero-actions{justify-content:center}
   h1{letter-spacing:-2px}
-  .hero{min-height:auto;padding-bottom:60px}
-  .visual{min-height:340px;transform:scale(.88)}
+
+  .visual{
+    min-height:350px;
+    transform:scale(.88);
+  }
+
   .orb{width:235px;height:235px}
   .hero-orbit{width:320px;height:320px}
+
   .card-one{right:-5px}
   .card-two{left:-5px}
+
   section{padding:70px 0}
   .feature-grid,.steps{grid-template-columns:1fr}
   .feature{padding:25px}
+
+  .about{
+    grid-template-columns:1fr;
+    gap:30px;
+  }
+
+  .about-visual{
+    width:100%;
+    aspect-ratio:16 / 9;
+    min-height:0;
+    border-radius:24px;
+  }
+
   .cta-box{padding:60px 20px}
 }
+
+@media(max-width:380px){
+  .brand-name{font-size:14px}
+  .brand{gap:6px}
+  .brand img{width:30px;height:30px}
+  .settings{gap:4px}
+  .setting-btn{min-width:32px;padding:0 6px}
+  .menu-btn{width:35px;height:35px}
+  .orb{width:215px;height:215px}
+}
+
+/* ACCESSIBILITY */
 
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{
@@ -627,40 +962,79 @@ footer{
     scroll-behavior:auto!important;
     transition-duration:.01ms!important;
   }
-  .reveal{opacity:1;transform:none;filter:none}
+
+  .reveal{
+    opacity:1;
+    transform:none;
+    filter:none;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <div class="ambient one"></div>
 <div class="ambient two"></div>
 
-<header>
+<header id="header">
   <div class="container">
-    <nav class="nav">
-      <a href="#" class="brand">PAJARA<span> AI</span></a>
-      <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
-      <div class="nav-links" id="navLinks">
-        <a href="#fitur">Fitur</a>
-        <a href="#tentang">Tentang</a>
-        <a href="#cara">Cara Kerja</a>
-        <a href="#faq">FAQ</a>
-        <a href="https://pajara-ai.ai.studio" target="_blank" rel="noopener" class="nav-cta">Mulai Chat ↗</a>
+    <nav class="nav" aria-label="Main navigation">
+
+      <a href="#" class="brand" aria-label="PAJARA AI Home">
+        <img src="https://raw.githubusercontent.com/pajarastudio/pajara-links/main/icon-192.png" alt="Logo Pajara Studio">
+        <span class="brand-name">PAJARA<span> AI</span></span>
+      </a>
+
+      <div class="nav-right">
+
+        <div class="nav-links" id="navLinks">
+          <a href="#fitur" data-i18n="navFeatures">Fitur</a>
+          <a href="#tentang" data-i18n="navAbout">Tentang</a>
+          <a href="#cara" data-i18n="navHow">Cara Kerja</a>
+          <a href="#faq" data-i18n="navFaq">FAQ</a>
+          <a href="https://pajara-ai.ai.studio" target="_blank" rel="noopener" class="nav-cta" data-i18n="navChat">Mulai Chat ↗</a>
+        </div>
+
+        <div class="settings">
+          <button class="setting-btn" id="languageBtn" type="button" aria-label="Change language" title="Change language">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path>
+            </svg>
+            <span id="languageLabel">ID</span>
+          </button>
+
+          <button class="setting-btn" id="themeBtn" type="button" aria-label="Toggle color theme" title="Toggle theme">
+            <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+            </svg>
+            <span class="setting-label" id="themeLabel">Terang</span>
+          </button>
+        </div>
+
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+
       </div>
     </nav>
   </div>
 </header>
 
 <main>
+
 <section class="hero">
   <div class="container hero-grid">
+
     <div class="hero-content reveal">
-      <div class="eyebrow"><span class="status-dot"></span> Asisten Digital dari Pajara Studio</div>
+      <div class="eyebrow">
+        <span class="status-dot"></span>
+        <span data-i18n="eyebrow">Asisten Digital dari Pajara Studio</span>
+      </div>
 
-      <h1>Lebih dekat dengan <em>jawaban.</em></h1>
+      <h1 data-i18n="heroTitle">Lebih dekat dengan <em>jawaban.</em></h1>
 
-      <p class="hero-copy">
+      <p class="hero-copy" data-i18n="heroDescription">
         Kenalkan PAJARA AI, asisten kecerdasan buatan dari Pajara Studio.
         Temukan informasi, dapatkan bantuan, dan mulai percakapan digital
         dengan cara yang lebih praktis.
@@ -668,140 +1042,175 @@ footer{
 
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://pajara-ai.ai.studio" target="_blank" rel="noopener">
-          Mulai Percakapan <span>↗</span>
+          <span data-i18n="heroButton">Mulai Percakapan</span> ↗
         </a>
-        <a class="btn btn-glass" href="#tentang">Jelajahi PAJARA AI ↓</a>
+        <a class="btn btn-glass" href="#tentang" data-i18n="heroExplore">Jelajahi PAJARA AI ↓</a>
       </div>
 
-      <div class="hero-note">A digital assistant by Pajara Studio.</div>
+      <div class="hero-note" data-i18n="heroNote">A digital assistant by Pajara Studio.</div>
     </div>
 
     <div class="visual reveal">
       <div class="hero-orbit"></div>
-      <div class="orb"><div class="orb-core">P.</div></div>
+
+      <div class="orb">
+        <img
+          class="orb-logo"
+          src="https://raw.githubusercontent.com/pajarastudio/pajara-links/main/icon-192.png"
+          alt="Logo Pajara Studio">
+      </div>
 
       <div class="float-card card-one">
         <div class="float-icon">✦</div>
-        <div><strong>PAJARA AI</strong><small>Digital Assistant</small></div>
+        <div>
+          <strong>PAJARA AI</strong>
+          <small data-i18n="floatingAssistant">Digital Assistant</small>
+        </div>
       </div>
 
       <div class="float-card card-two">
         <div class="float-icon">↗</div>
-        <div><strong>Mulai Percakapan</strong><small>Temukan informasi dengan mudah</small></div>
+        <div>
+          <strong data-i18n="floatingChat">Mulai Percakapan</strong>
+          <small data-i18n="floatingInfo">Temukan informasi dengan mudah</small>
+        </div>
       </div>
     </div>
+
   </div>
 </section>
 
 <section class="features" id="fitur">
   <div class="container">
+
     <div class="section-heading reveal">
-      <div class="kicker">Apa yang bisa dibantu?</div>
-      <h2>Satu asisten, berbagai kebutuhan.</h2>
-      <p>Dirancang untuk membantu pengunjung mengenal informasi dan layanan Pajara Studio.</p>
+      <div class="kicker" data-i18n="featuresKicker">Apa yang bisa dibantu?</div>
+      <h2 data-i18n="featuresTitle">Satu asisten, berbagai kebutuhan.</h2>
+      <p data-i18n="featuresDescription">Dirancang untuk membantu pengunjung mengenal informasi dan layanan Pajara Studio.</p>
     </div>
 
     <div class="feature-grid">
+
       <article class="feature reveal">
         <div class="feature-icon">✧</div>
-        <h3>Informasi Layanan</h3>
-        <p>Kenali layanan desain, jenis pekerjaan, dan informasi layanan Pajara Studio melalui percakapan.</p>
+        <h3 data-i18n="feature1Title">Informasi Layanan</h3>
+        <p data-i18n="feature1Description">Kenali layanan desain, jenis pekerjaan, dan informasi layanan Pajara Studio melalui percakapan.</p>
       </article>
 
       <article class="feature reveal">
         <div class="feature-icon">◈</div>
-        <h3>Customer Care AI</h3>
-        <p>Dapatkan bantuan informasi umum pelanggan melalui asisten digital.</p>
+        <h3 data-i18n="feature2Title">Customer Care AI</h3>
+        <p data-i18n="feature2Description">Dapatkan bantuan informasi umum pelanggan melalui asisten digital.</p>
       </article>
 
       <article class="feature reveal">
         <div class="feature-icon">⌘</div>
-        <h3>Asisten Digital</h3>
-        <p>Jelajahi informasi Pajara Studio dengan pengalaman percakapan yang praktis.</p>
+        <h3 data-i18n="feature3Title">Asisten Digital</h3>
+        <p data-i18n="feature3Description">Jelajahi informasi Pajara Studio dengan pengalaman percakapan yang praktis.</p>
       </article>
+
     </div>
   </div>
 </section>
 
 <section id="tentang">
   <div class="container about">
+
     <div class="about-visual reveal">
-      <div class="about-mark">P.</div>
+      <img
+        src="/file_00000000f0dc82119a0ffb4dbac3ad07.png"
+        alt="Poster PAJARA AI"
+        loading="lazy">
     </div>
 
     <div class="about-copy reveal">
-      <div class="kicker">Tentang PAJARA AI</div>
-      <h2>Teknologi dengan identitas kreatif.</h2>
-      <p>
-        PAJARA AI merupakan asisten kecerdasan buatan yang dikembangkan
-        sebagai bagian dari ekosistem digital Pajara Studio.
+      <div class="kicker" data-i18n="aboutKicker">Tentang PAJARA AI</div>
+      <h2 data-i18n="aboutTitle">Teknologi dengan identitas kreatif.</h2>
+
+      <p data-i18n="aboutP1">
+        PAJARA AI merupakan asisten kecerdasan buatan yang dikembangkan sebagai bagian dari ekosistem digital Pajara Studio.
       </p>
-      <p>
-        Pajara Studio menghadirkan layanan desain visual dengan pendekatan
-        minimalis dan modern, berlandaskan identitas lokal Tanah Pasundan.
+
+      <p data-i18n="aboutP2">
+        Pajara Studio menghadirkan layanan desain visual dengan pendekatan minimalis dan modern, berlandaskan identitas lokal Tanah Pasundan.
       </p>
-      <p>
-        Melalui PAJARA AI, pengunjung memiliki sarana percakapan digital
-        untuk mendapatkan informasi seputar Pajara Studio.
+
+      <p data-i18n="aboutP3">
+        Melalui PAJARA AI, pengunjung memiliki sarana percakapan digital untuk mendapatkan informasi seputar Pajara Studio.
       </p>
-      <a class="btn btn-glass" href="https://pajara-ai.ai.studio" target="_blank" rel="noopener">Kenali PAJARA AI ↗</a>
+
+      <a class="btn btn-glass" href="https://pajara-ai.ai.studio" target="_blank" rel="noopener">
+        <span data-i18n="aboutButton">Kenali PAJARA AI</span> ↗
+      </a>
     </div>
+
   </div>
 </section>
 
 <section id="cara">
   <div class="container">
+
     <div class="section-heading reveal">
-      <div class="kicker">Mulai dengan mudah</div>
-      <h2>Tiga langkah sederhana.</h2>
-      <p>Mulai menggunakan PAJARA AI melalui aplikasi chatbot resminya.</p>
+      <div class="kicker" data-i18n="stepsKicker">Mulai dengan mudah</div>
+      <h2 data-i18n="stepsTitle">Tiga langkah sederhana.</h2>
+      <p data-i18n="stepsDescription">Mulai menggunakan PAJARA AI melalui aplikasi chatbot resminya.</p>
     </div>
 
     <div class="steps">
+
       <article class="step reveal">
         <div class="step-number">01</div>
-        <h3>Buka PAJARA AI</h3>
-        <p>Tekan tombol mulai percakapan untuk membuka aplikasi.</p>
+        <h3 data-i18n="step1Title">Buka PAJARA AI</h3>
+        <p data-i18n="step1Description">Tekan tombol mulai percakapan untuk membuka aplikasi.</p>
       </article>
+
       <article class="step reveal">
         <div class="step-number">02</div>
-        <h3>Tulis pertanyaan</h3>
-        <p>Sampaikan informasi yang ingin kamu ketahui melalui chat.</p>
+        <h3 data-i18n="step2Title">Tulis pertanyaan</h3>
+        <p data-i18n="step2Description">Sampaikan informasi yang ingin kamu ketahui melalui chat.</p>
       </article>
+
       <article class="step reveal">
         <div class="step-number">03</div>
-        <h3>Jelajahi informasi</h3>
-        <p>Ikuti percakapan untuk mendapatkan informasi yang relevan.</p>
+        <h3 data-i18n="step3Title">Jelajahi informasi</h3>
+        <p data-i18n="step3Description">Ikuti percakapan untuk mendapatkan informasi yang relevan.</p>
       </article>
+
     </div>
   </div>
 </section>
 
 <section id="faq">
   <div class="container">
+
     <div class="section-heading reveal">
-      <div class="kicker">Frequently Asked Questions</div>
-      <h2>Hal yang sering ditanyakan.</h2>
-      <p>Kenali PAJARA AI melalui beberapa pertanyaan berikut.</p>
+      <div class="kicker" data-i18n="faqKicker">Frequently Asked Questions</div>
+      <h2 data-i18n="faqTitle">Hal yang sering ditanyakan.</h2>
+      <p data-i18n="faqDescription">Kenali PAJARA AI melalui beberapa pertanyaan berikut.</p>
     </div>
 
     <div class="faq-wrap reveal">
+
       <details>
-        <summary>Apa itu PAJARA AI?</summary>
-        <p>PAJARA AI adalah asisten kecerdasan buatan dari Pajara Studio yang membantu memberikan informasi melalui percakapan digital.</p>
+        <summary data-i18n="faq1Question">Apa itu PAJARA AI?</summary>
+        <p data-i18n="faq1Answer">PAJARA AI adalah asisten kecerdasan buatan dari Pajara Studio yang membantu memberikan informasi melalui percakapan digital.</p>
       </details>
+
       <details>
-        <summary>Siapa yang mengembangkan PAJARA AI?</summary>
-        <p>PAJARA AI dikembangkan sebagai bagian dari ekosistem digital Pajara Studio.</p>
+        <summary data-i18n="faq2Question">Siapa yang mengembangkan PAJARA AI?</summary>
+        <p data-i18n="faq2Answer">PAJARA AI dikembangkan sebagai bagian dari ekosistem digital Pajara Studio.</p>
       </details>
+
       <details>
-        <summary>Apa yang bisa ditanyakan kepada PAJARA AI?</summary>
-        <p>Kamu dapat menanyakan informasi seputar Pajara Studio, layanan desain, dan informasi Customer Care.</p>
+        <summary data-i18n="faq3Question">Apa yang bisa ditanyakan kepada PAJARA AI?</summary>
+        <p data-i18n="faq3Answer">Kamu dapat menanyakan informasi seputar Pajara Studio, layanan desain, dan informasi Customer Care.</p>
       </details>
+
       <details>
-        <summary>Bagaimana cara menggunakan PAJARA AI?</summary>
-        <p>Tekan tombol Mulai Percakapan untuk membuka aplikasi chatbot PAJARA AI.</p>
+        <summary data-i18n="faq4Question">Bagaimana cara menggunakan PAJARA AI?</summary>
+        <p data-i18n="faq4Answer">Tekan tombol Mulai Percakapan untuk membuka aplikasi chatbot PAJARA AI.</p>
       </details>
+
     </div>
   </div>
 </section>
@@ -810,53 +1219,324 @@ footer{
   <div class="container">
     <div class="cta-box reveal">
       <div class="kicker" style="color:#d7c2a8">PAJARA STUDIO PRESENTS</div>
-      <h2>Let's start a conversation.</h2>
-      <p>Temukan informasi Pajara Studio bersama PAJARA AI.</p>
-      <a class="btn" href="https://pajara-ai.ai.studio" target="_blank" rel="noopener">Mulai Chat dengan PAJARA AI ↗</a>
+      <h2 data-i18n="ctaTitle">Let's start a conversation.</h2>
+      <p data-i18n="ctaDescription">Temukan informasi Pajara Studio bersama PAJARA AI.</p>
+      <a class="btn" href="https://pajara-ai.ai.studio" target="_blank" rel="noopener">
+        <span data-i18n="ctaButton">Mulai Chat dengan PAJARA AI</span> ↗
+      </a>
     </div>
   </div>
 </section>
+
 </main>
 
 <footer>
   <div class="container">
-    <div class="footer-brand">PAJARA<span> AI</span></div>
-    <p>Asisten Digital dari Pajara Studio</p>
-    <p>Desain yang punya arah · Berakar di Tanah Pasundan</p>
+    <div class="footer-brand">
+      <img src="https://raw.githubusercontent.com/pajarastudio/pajara-links/main/icon-192.png" alt="">
+      PAJARA AI
+    </div>
+    <p data-i18n="footerSubtitle">Asisten Digital dari Pajara Studio</p>
+    <p data-i18n="footerSlogan">Desain yang punya arah · Berakar di Tanah Pasundan</p>
     <p style="margin-top:13px">© <span id="year"></span> Pajara Studio. All rights reserved.</p>
   </div>
 </footer>
 
 <script>
-const menuBtn=document.getElementById("menuBtn");
-const navLinks=document.getElementById("navLinks");
+const translations = {
+  id: {
+    navFeatures:"Fitur",
+    navAbout:"Tentang",
+    navHow:"Cara Kerja",
+    navFaq:"FAQ",
+    navChat:"Mulai Chat ↗",
+    eyebrow:"Asisten Digital dari Pajara Studio",
+    heroTitle:"Lebih dekat dengan <em>jawaban.</em>",
+    heroDescription:"Kenalkan PAJARA AI, asisten kecerdasan buatan dari Pajara Studio. Temukan informasi, dapatkan bantuan, dan mulai percakapan digital dengan cara yang lebih praktis.",
+    heroButton:"Mulai Percakapan",
+    heroExplore:"Jelajahi PAJARA AI ↓",
+    heroNote:"A digital assistant by Pajara Studio.",
+    floatingAssistant:"Asisten Digital",
+    floatingChat:"Mulai Percakapan",
+    floatingInfo:"Temukan informasi dengan mudah",
+    featuresKicker:"Apa yang bisa dibantu?",
+    featuresTitle:"Satu asisten, berbagai kebutuhan.",
+    featuresDescription:"Dirancang untuk membantu pengunjung mengenal informasi dan layanan Pajara Studio.",
+    feature1Title:"Informasi Layanan",
+    feature1Description:"Kenali layanan desain, jenis pekerjaan, dan informasi layanan Pajara Studio melalui percakapan.",
+    feature2Title:"Customer Care AI",
+    feature2Description:"Dapatkan bantuan informasi umum pelanggan melalui asisten digital.",
+    feature3Title:"Asisten Digital",
+    feature3Description:"Jelajahi informasi Pajara Studio dengan pengalaman percakapan yang praktis.",
+    aboutKicker:"Tentang PAJARA AI",
+    aboutTitle:"Teknologi dengan identitas kreatif.",
+    aboutP1:"PAJARA AI merupakan asisten kecerdasan buatan yang dikembangkan sebagai bagian dari ekosistem digital Pajara Studio.",
+    aboutP2:"Pajara Studio menghadirkan layanan desain visual dengan pendekatan minimalis dan modern, berlandaskan identitas lokal Tanah Pasundan.",
+    aboutP3:"Melalui PAJARA AI, pengunjung memiliki sarana percakapan digital untuk mendapatkan informasi seputar Pajara Studio.",
+    aboutButton:"Kenali PAJARA AI",
+    stepsKicker:"Mulai dengan mudah",
+    stepsTitle:"Tiga langkah sederhana.",
+    stepsDescription:"Mulai menggunakan PAJARA AI melalui aplikasi chatbot resminya.",
+    step1Title:"Buka PAJARA AI",
+    step1Description:"Tekan tombol mulai percakapan untuk membuka aplikasi.",
+    step2Title:"Tulis pertanyaan",
+    step2Description:"Sampaikan informasi yang ingin kamu ketahui melalui chat.",
+    step3Title:"Jelajahi informasi",
+    step3Description:"Ikuti percakapan untuk mendapatkan informasi yang relevan.",
+    faqKicker:"Frequently Asked Questions",
+    faqTitle:"Hal yang sering ditanyakan.",
+    faqDescription:"Kenali PAJARA AI melalui beberapa pertanyaan berikut.",
+    faq1Question:"Apa itu PAJARA AI?",
+    faq1Answer:"PAJARA AI adalah asisten kecerdasan buatan dari Pajara Studio yang membantu memberikan informasi melalui percakapan digital.",
+    faq2Question:"Siapa yang mengembangkan PAJARA AI?",
+    faq2Answer:"PAJARA AI dikembangkan sebagai bagian dari ekosistem digital Pajara Studio.",
+    faq3Question:"Apa yang bisa ditanyakan kepada PAJARA AI?",
+    faq3Answer:"Kamu dapat menanyakan informasi seputar Pajara Studio, layanan desain, dan informasi Customer Care.",
+    faq4Question:"Bagaimana cara menggunakan PAJARA AI?",
+    faq4Answer:"Tekan tombol Mulai Percakapan untuk membuka aplikasi chatbot PAJARA AI.",
+    ctaTitle:"Mari mulai percakapan.",
+    ctaDescription:"Temukan informasi Pajara Studio bersama PAJARA AI.",
+    ctaButton:"Mulai Chat dengan PAJARA AI",
+    footerSubtitle:"Asisten Digital dari Pajara Studio",
+    footerSlogan:"Desain yang punya arah · Berakar di Tanah Pasundan",
+    themeLight:"Terang",
+    themeDark:"Gelap",
+    menuOpen:"Buka menu",
+    menuClose:"Tutup menu"
+  },
 
-menuBtn.addEventListener("click",()=>{
-  const opened=navLinks.classList.toggle("open");
-  menuBtn.setAttribute("aria-expanded",String(opened));
-  menuBtn.textContent=opened?"×":"☰";
+  en: {
+    navFeatures:"Features",
+    navAbout:"About",
+    navHow:"How It Works",
+    navFaq:"FAQ",
+    navChat:"Start Chat ↗",
+    eyebrow:"Digital Assistant by Pajara Studio",
+    heroTitle:"Closer to the <em>answers.</em>",
+    heroDescription:"Meet PAJARA AI, an artificial intelligence assistant by Pajara Studio. Discover information, get assistance, and start a digital conversation in a more convenient way.",
+    heroButton:"Start a Conversation",
+    heroExplore:"Explore PAJARA AI ↓",
+    heroNote:"A digital assistant by Pajara Studio.",
+    floatingAssistant:"Digital Assistant",
+    floatingChat:"Start a Conversation",
+    floatingInfo:"Find information easily",
+    featuresKicker:"How can we help?",
+    featuresTitle:"One assistant, many possibilities.",
+    featuresDescription:"Designed to help visitors discover information and services from Pajara Studio.",
+    feature1Title:"Service Information",
+    feature1Description:"Explore design services, project types, and information about Pajara Studio through conversation.",
+    feature2Title:"AI Customer Care",
+    feature2Description:"Get general customer information and assistance through a digital assistant.",
+    feature3Title:"Digital Assistant",
+    feature3Description:"Explore Pajara Studio information through a convenient conversational experience.",
+    aboutKicker:"About PAJARA AI",
+    aboutTitle:"Technology with a creative identity.",
+    aboutP1:"PAJARA AI is an artificial intelligence assistant developed as part of the Pajara Studio digital ecosystem.",
+    aboutP2:"Pajara Studio provides visual design services with a minimalist and modern approach, rooted in the local identity of Tanah Pasundan.",
+    aboutP3:"Through PAJARA AI, visitors have access to a digital conversation platform for information about Pajara Studio.",
+    aboutButton:"Discover PAJARA AI",
+    stepsKicker:"Getting started",
+    stepsTitle:"Three simple steps.",
+    stepsDescription:"Start using PAJARA AI through its official chatbot application.",
+    step1Title:"Open PAJARA AI",
+    step1Description:"Select the start conversation button to open the application.",
+    step2Title:"Ask a question",
+    step2Description:"Tell us what information you would like to know through chat.",
+    step3Title:"Explore information",
+    step3Description:"Continue the conversation to discover relevant information.",
+    faqKicker:"Frequently Asked Questions",
+    faqTitle:"Frequently asked questions.",
+    faqDescription:"Get to know PAJARA AI through these common questions.",
+    faq1Question:"What is PAJARA AI?",
+    faq1Answer:"PAJARA AI is an artificial intelligence assistant by Pajara Studio that provides information through digital conversations.",
+    faq2Question:"Who develops PAJARA AI?",
+    faq2Answer:"PAJARA AI is developed as part of the Pajara Studio digital ecosystem.",
+    faq3Question:"What can I ask PAJARA AI?",
+    faq3Answer:"You can ask about Pajara Studio, design services, and Customer Care information.",
+    faq4Question:"How do I use PAJARA AI?",
+    faq4Answer:"Select the Start a Conversation button to open the PAJARA AI chatbot application.",
+    ctaTitle:"Let's start a conversation.",
+    ctaDescription:"Discover information about Pajara Studio with PAJARA AI.",
+    ctaButton:"Chat with PAJARA AI",
+    footerSubtitle:"Digital Assistant by Pajara Studio",
+    footerSlogan:"Design with direction · Rooted in Tanah Pasundan",
+    themeLight:"Light",
+    themeDark:"Dark",
+    menuOpen:"Open menu",
+    menuClose:"Close menu"
+  }
+};
+
+const root = document.documentElement;
+const header = document.getElementById("header");
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+const themeBtn = document.getElementById("themeBtn");
+const themeIcon = document.getElementById("themeIcon");
+const themeLabel = document.getElementById("themeLabel");
+const languageBtn = document.getElementById("languageBtn");
+const languageLabel = document.getElementById("languageLabel");
+
+const THEME_KEY = "pajara_ai_seo_theme";
+const LANGUAGE_KEY = "pajara_ai_seo_language";
+
+let currentTheme = "light";
+let currentLanguage = "id";
+
+function readPreference(key, fallback) {
+  try {
+    return localStorage.getItem(key) || fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function savePreference(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Preference remains active for this session.
+  }
+}
+
+/* THEME */
+
+function updateTheme(theme) {
+  currentTheme = theme === "dark" ? "dark" : "light";
+
+  root.dataset.theme = currentTheme;
+
+  themeLabel.textContent = translations[currentLanguage][
+    currentTheme === "dark" ? "themeDark" : "themeLight"
+  ];
+
+  themeIcon.innerHTML = currentTheme === "dark"
+    ? '<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    : '<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
+
+  document.getElementById("themeColor").content =
+    currentTheme === "dark" ? "#101510" : "#f7f4ee";
+
+  savePreference(THEME_KEY, currentTheme);
+}
+
+themeBtn.addEventListener("click", () => {
+  updateTheme(currentTheme === "light" ? "dark" : "light");
 });
 
-navLinks.querySelectorAll("a").forEach(link=>{
-  link.addEventListener("click",()=>{
-    navLinks.classList.remove("open");
-    menuBtn.setAttribute("aria-expanded","false");
-    menuBtn.textContent="☰";
-  });
-});
+/* LANGUAGE */
 
-document.getElementById("year").textContent=new Date().getFullYear();
+function updateLanguage(language) {
+  currentLanguage = language === "en" ? "en" : "id";
 
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
+  root.lang = currentLanguage;
+  languageLabel.textContent = currentLanguage.toUpperCase();
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
+    const translation = translations[currentLanguage][key];
+
+    if (translation !== undefined) {
+      element.innerHTML = translation;
     }
   });
-},{threshold:.12});
 
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+  document.querySelectorAll("a[href^='#']").forEach(link => {
+    link.setAttribute("aria-label", link.textContent.trim());
+  });
+
+  updateTheme(currentTheme);
+  updateMenuLabel();
+
+  savePreference(LANGUAGE_KEY, currentLanguage);
+}
+
+languageBtn.addEventListener("click", () => {
+  updateLanguage(currentLanguage === "id" ? "en" : "id");
+});
+
+/* MOBILE MENU */
+
+function updateMenuLabel() {
+  const opened = navLinks.classList.contains("open");
+
+  menuBtn.setAttribute("aria-expanded", String(opened));
+  menuBtn.setAttribute(
+    "aria-label",
+    opened
+      ? translations[currentLanguage].menuClose
+      : translations[currentLanguage].menuOpen
+  );
+
+  menuBtn.textContent = opened ? "×" : "☰";
+}
+
+function closeMenu() {
+  navLinks.classList.remove("open");
+  updateMenuLabel();
+}
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  updateMenuLabel();
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", closeMenu);
+});
+
+document.addEventListener("click", event => {
+  if (
+    navLinks.classList.contains("open") &&
+    !navLinks.contains(event.target) &&
+    !menuBtn.contains(event.target)
+  ) {
+    closeMenu();
+  }
+});
+
+/* STICKY NAVBAR */
+
+let scrollScheduled = false;
+
+window.addEventListener("scroll", () => {
+  if (scrollScheduled) return;
+
+  scrollScheduled = true;
+
+  requestAnimationFrame(() => {
+    header.classList.toggle("scrolled", window.scrollY > 25);
+    scrollScheduled = false;
+  });
+}, { passive:true });
+
+/* REVEAL ANIMATION */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold:0.12 });
+
+  revealElements.forEach(element => observer.observe(element));
+} else {
+  revealElements.forEach(element => element.classList.add("visible"));
+}
+
+/* INITIAL SETTINGS */
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+updateTheme(readPreference(THEME_KEY, "light"));
+updateLanguage(readPreference(LANGUAGE_KEY, "id"));
+updateMenuLabel();
 </script>
+
 </body>
 </html>
